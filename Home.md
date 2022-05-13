@@ -22,3 +22,5 @@ The intention of this project is to bring reactive power from Vert.x to WildFly,
 * Issues for further releases
    * Produce a dedicated Vertx implementation for this extension using [vertx-codegen](https://github.com/eclipse-vertx/vertx-codegen) just like what [mutiny-vertx-bindings](https://github.com/smallrye/smallrye-mutiny-vertx-bindings) is done for microprofile.
       * The aim is to have better control life cycle of the Vertx instances and tackle with the class loading concerns.
+   * metrics and tracer
+   * reuse TLS configuration from elytron subsystem
