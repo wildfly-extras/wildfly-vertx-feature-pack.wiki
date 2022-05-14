@@ -20,3 +20,4 @@
       * The aim is to have better control life cycle of the Vertx instances and tackle with the class loading concerns.
    * metrics and tracer
    * reuse TLS configuration from elytron subsystem
+   * domain model ?
