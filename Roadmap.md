@@ -21,3 +21,4 @@
    * metrics and tracer
    * reuse TLS configuration from elytron subsystem
    * ~domain mode ? mostly no~
+   * define own APIs instead of exposing raw Vert.x instance ? like what was done of reactive-messaging-kafka subsystem, and focus on the stuff which matches WildFly.
