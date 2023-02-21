@@ -26,7 +26,7 @@ Once it is enabled, you can specify the resources to be exposed in your deployme
 We have a defined deployment descriptor called `vertx-deployment.json` in either at `WEB-INF/` or `META-INF/`, the fields to be added are:
 
 * `expose: true|false` # defaults to `false`
-* `exposed_resources: [list of resources]`
+* `exposed-resources: [list of resources]`
 
 The full example is like:
 
@@ -39,7 +39,7 @@ The full example is like:
     }
   ],
   "expose": true,
-  "exposed_resources": [
+  "exposed-resources": [
     "/public/*",
     "/protected/exception.html"
   ]
