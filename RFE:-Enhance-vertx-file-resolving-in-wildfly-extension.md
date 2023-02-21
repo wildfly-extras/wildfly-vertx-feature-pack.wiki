@@ -47,7 +47,7 @@ The full example is like:
 ```
 
 * Set the value of `expose` to `true` means you are willing to expose some resources to global access, you need to define `exposed-resources` for which resources to be exposed.
-* Set the value of `exposed_resources` to make the specified resources exposed, empty list won't expose anything, so you need to define exposed-resources explicitly.
+* Set the value of `exposed-resources` to make the specified resources exposed, empty list won't expose anything, so you need to define exposed-resources explicitly.
 
  You can specify single resource item, or resources with a prefix, like: `/public/*`
 
