@@ -1,24 +1,8 @@
 # Roadmap of the extension
 
-* First Release
-   * The planed first release of this extension is after wildfly 27 release.
-      * most of the reason is to align the version of Vertx and Netty.
+* The default `1.x` branch is a dedicated branch for WildFly, any changes to `1.x` branch need to be driven by demand from WildFly community.
+* The [github issues](https://github.com/gaol/wildfly-vertx-extension/issues/new) are used for each bug fix and feature request.
+* Issues with [WildFly label](https://github.com/gaol/wildfly-vertx-extension/labels/WildFly) are used to track the changes for WildFly, thus to `1.x` branch.
 
-* Integrates more Vert.x components
-   * mainly client components
-   * See issue: [#5](https://github.com/gaol/wildfly-vertx-extension/issues/5)
 
-* Docs
-   * ~Have dedicated docs for details, and leave the README.md file with main information.~
-   * ~See issue: [#3](https://github.com/gaol/wildfly-vertx-extension/issues/3)~
 
-* ~Set up github action for both PRs and commits~
-   * ~See issue: [#7](https://github.com/gaol/wildfly-vertx-extension/issues/7)~
-
-* Issues for further releases
-   * Produce a dedicated Vertx implementation for this extension using [vertx-codegen](https://github.com/eclipse-vertx/vertx-codegen) just like what [mutiny-vertx-bindings](https://github.com/smallrye/smallrye-mutiny-vertx-bindings) is done for microprofile.
-      * The aim is to have better control life cycle of the Vertx instances and tackle with the class loading concerns.
-   * metrics and tracer
-   * reuse TLS configuration from elytron subsystem
-   * ~domain mode ? mostly no~
-   * define own APIs instead of exposing raw Vert.x instance ? like what was done of reactive-messaging-kafka subsystem, and focus on the stuff which matches WildFly.
