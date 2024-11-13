@@ -1,4 +1,3 @@
-= Installation Guide
 :toc: 
 :feature_pack_version: 1.0.0.Final
 
@@ -37,7 +36,7 @@ The requested versions of WildFly and vertx feature pack are contained in the fi
 galleon.sh provision provision.xml --dir=wildfly
 ----
 
-After finished successfully, there will be a wildfly server including the vertx feature pack installed in the `wildfly` directory.
+After finished successfully, there will be a wildfly server including the vertx layer installed in the `wildfly` directory.
 
 At the time this guide is written, the `vertx` feature pack is in `preview` stability level, so you can start the server using the following command:
 [source,bash]
@@ -58,9 +57,9 @@ galleon.sh install wildfly:current#34.0.0.Final --dir=wildfly # install a specif
 
 After finished successfully, there will be a vanilla WildFly server in the `wildfly` directory.
 
-Then you can install the vertx feature pack on top of the local WildFly server:
+Then you can install the vertx layer on top of the local WildFly server:
 
-.Install vertx feature pack to WildFly server
+.Install vertx layer to WildFly server
 [source,bash]
 [subs="verbatim,attributes"]
 ----
@@ -68,3 +67,9 @@ galleon.sh install org.wildfly.extras.vertx:wildfly-vertx-feature-pack:{feature_
 ----
 
 after it completes, the `vertx` subsystem and the required bits are downloaded and installed to the existing server.
+
+At the time this guide is written, the `vertx` feature pack is in `preview` stability level, so you can start the server using the following command:
+[source,bash]
+----
+wildfly/bin/standalone.sh --stability=preview
+----
