@@ -1,0 +1,5 @@
+:toc:
+
+When the `vertx` layer is installed to the WildFly server, you can configure it.
+
+== How to configure vertx subsystem
