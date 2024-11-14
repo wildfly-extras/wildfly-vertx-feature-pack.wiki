@@ -2,7 +2,7 @@
 :vertx_options_with_link: https://github.com/eclipse-vertx/vert.x/blob/4.5.10/src/main/java/io/vertx/core/VertxOptions.java[VertxOptions]
 :address_resolver_option_with_link: https://github.com/eclipse-vertx/vert.x/blob/4.5.10/src/main/java/io/vertx/core/dns/AddressResolverOptions.java[AddressResolverOptions]
 
-When the `vertx` layer is installed to the WildFly server, there will be a `vertx` subsystem available to configure it.
+When the `vertx` layer is installed to the WildFly server, there will be a `vertx` subsystem available to configure.
 
 For more information on the installation, please refer to https://github.com/wildfly-extras/wildfly-vertx-feature-pack/wiki/Installation-Guide[Installation-Guide]
 
@@ -118,7 +118,7 @@ For more information of the attributes in `/subsystem=vertx/vertx-option` manage
 
 most of the attributes correspond to the primitive type fields in {vertx_options_with_link}.
 
-The attribute of `address-resolver-option` refers to `/subsystem=vertx/address-resolver-option` management resource name where the {address_resolver_option_with_link} is configured, please see below.
+The attribute of `address-resolver-option` refers to `/subsystem=vertx/address-resolver-option` management resource name where the {address_resolver_option_with_link} is configured, please see <<address-resolver-option>> section below.
 
 ==== Configure vertx option from a json file
 
@@ -134,6 +134,7 @@ The format of the `options.json` file needs to be a valid JSON and contains the 
 
 NOTE: It does not support absolute path, and you need to put the `options.json` file to the configuration directory (in standalone, it is: `<SERVER>/standalone/configuration/`)
 
+[#address-resolver-option]
 ==== Configure address resolver option
 
 {address_resolver_option_with_link} is mainly used by the HostnameResolver in Vertx to do DNS lookup. You can configure it using CLI like:
