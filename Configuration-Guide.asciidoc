@@ -180,3 +180,35 @@ For more information about the attributes, you can run:
 
 
 === Set up vertx instance
+
+When you configured some {vertx_options_with_link}, you can set up the vertx instance with the `option-name` attribute:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx=vertx:add(option-name=vo)
+{"outcome" => "success"}
+----
+
+or update the `option-name` if the vertx instance was already set up:
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx=vertx:write-attribute(name=option-name,value=vof)
+{
+    "outcome" => "success",
+    "response-headers" => {
+        "operation-requires-reload" => true,
+        "process-state" => "reload-required"
+    }
+}
+
+[standalone@localhost:9990 /] :reload
+{
+    "outcome" => "success",
+    "result" => undefined
+}
+----
+
+NOTE: Either resource name of `/subsystem=vertx/vertx-option` or `/subsystem=vertx/vertx-option-file` can be used as the `option-name` in the vertx instance.
+
+Now, the vertx instance is setup, it is exposed to the CDI container with a qualifier: `io.smallrye.common.annotation.Identifier.Literal.of("vertx")` for consumption.
+
