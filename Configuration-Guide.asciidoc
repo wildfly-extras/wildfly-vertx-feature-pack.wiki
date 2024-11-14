@@ -1,5 +1,94 @@
 :toc:
+:vertx_options_with_link: https://github.com/eclipse-vertx/vert.x/blob/4.5.10/src/main/java/io/vertx/core/VertxOptions.java[VertxOptions]
+:address_resolver_option_with_link: https://github.com/eclipse-vertx/vert.x/blob/4.5.10/src/main/java/io/vertx/core/dns/AddressResolverOptions.java[AddressResolverOptions]
 
-When the `vertx` layer is installed to the WildFly server, you can configure it.
+When the `vertx` layer is installed to the WildFly server, there will be a `vertx` subsystem available to configure it.
 
-== How to configure vertx subsystem
+For more information on the installation, please refer to https://github.com/wildfly-extras/wildfly-vertx-feature-pack/wiki/Installation-Guide[Installation-Guide]
+
+== Activate vertx subsystem
+
+If you see the following errors when trying to read resource information from vertx subsystem:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx:read-resource()
+{
+    "outcome" => "failed",
+    "failure-description" => "WFLYCTL0030: No resource definition is registered for address [(\"subsystem\" => \"vertx\")]",
+    "rolled-back" => true
+}
+----
+You need to activate the vertx subsystem using the following CLI:
+
+.Activate Vertx Subsystem CLI
+[source,bash]
+----
+if (outcome != success) of /subsystem=vertx:read-resource
+  echo INFO: Adding vertx subsystem.
+  /extension=org.wildfly.extension.vertx:add
+  /subsystem=vertx:add
+  :reload
+else
+  echo INFO: vertx subsystem already in configuration, subsystem not added.
+end-if
+----
+
+Then you can see the basic vertx subsystem information:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx:read-resource()
+{
+    "outcome" => "success",
+    "result" => {
+        "address-resolver-option" => undefined,
+        "vertx" => undefined,
+        "vertx-option" => undefined,
+        "vertx-option-file" => undefined
+    }
+}
+----
+
+== Configure vertx subsystem
+
+There is no vertx instance available from vertx subsystem by default, you can run the following CLI to set it up if you want the default {vertx_options_with_link} to be used:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx=vertx:add()
+{"outcome" => "success"}
+----
+
+Or you can define some vertx options first.
+
+=== Configure vertx option
+
+{vertx_options_with_link} can be configured under `/subsystem=vertx/vertx-option` management resource, like:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx-option=vo:add(event-loop-pool-size=20, max-eventloop-execute-time=5, max-eventloop-execute-time-unit=SECONDS)
+{"outcome" => "success"}
+----
+
+With above CLI, you configured a {vertx_options_with_link} with `eventLoopPoolSize=20` and `maxEventLoopExecuteTime` to `5 seconds`.
+
+For more information of the attributes in `/subsystem=vertx/vertx-option` management resource, please run:
+
+[source,bash]
+----
+/subsystem=vertx/vertx-option=vo:read-resource-description()
+----
+
+most of the attributes correspond to the primitive type fields in {vertx_options_with_link}.
+
+The attribute of `address-resolver-option` refers to `/subsystem=vertx/address-resolver-option` management resource name where the {address_resolver_option_with_link} is configured, please see below.
+
+==== Configure vertx option from a json file
+
+
+
+==== Configure address resolver option
+
+=== Set up vertx instance
