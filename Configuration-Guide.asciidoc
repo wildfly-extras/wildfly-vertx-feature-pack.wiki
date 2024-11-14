@@ -99,7 +99,15 @@ With above CLI, you configured a {vertx_options_with_link} named `vo` with `even
 }
 ----
 
+You can update an attribute, like:
 
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx-option=vo:write-attribute(name=worker-pool-size,value=50)
+{"outcome" => "success"}
+----
+
+If the vertx-option(`vo` in above case) is not referred by the vertx instance, it won't update server state, otherwise, you need to run `:reload`.
 
 For more information of the attributes in `/subsystem=vertx/vertx-option` management resource, please run:
 
@@ -114,8 +122,61 @@ The attribute of `address-resolver-option` refers to `/subsystem=vertx/address-r
 
 ==== Configure vertx option from a json file
 
+You can also configure a {vertx_options_with_link} with a json file:
 
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx-option-file=vof:add(path="options.json")
+{"outcome" => "success"}
+----
+
+The format of the `options.json` file needs to be a valid JSON and contains the keys that the {vertx_options_with_link} declares.
+
+NOTE: It does not support absolute path, and you need to put the `options.json` file to the configuration directory (in standalone, it is: `<SERVER>/standalone/configuration/`)
 
 ==== Configure address resolver option
+
+{address_resolver_option_with_link} is mainly used by the HostnameResolver in Vertx to do DNS lookup. You can configure it using CLI like:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/address-resolver-option=aro:add(query-time-out=10000)
+{"outcome" => "success"}
+----
+
+With above CLI, you configured an {address_resolver_option_with_link} named `aro` with `queryTimeout` set to `10 seconds`.
+Then you can read the source using CLI:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/address-resolver-option=aro:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "cache-max-time-to-live" => undefined,
+        "cache-min-time-to-live" => undefined,
+        "cache-negative-time-to-live" => undefined,
+        "hosts-path" => undefined,
+        "hosts-value" => undefined,
+        "max-queries" => undefined,
+        "n-dots" => undefined,
+        "opt-resource-enabled" => undefined,
+        "query-time-out" => 10000L,
+        "rd-flag" => undefined,
+        "rotate-servers" => undefined,
+        "round-robin-inet-address" => undefined,
+        "search-domains" => undefined,
+        "servers" => undefined
+    }
+}
+----
+
+For more information about the attributes, you can run:
+
+[sourcce,bash]
+----
+/subsystem=vertx/address-resolver-option=aro:read-resource-description()
+----
+
 
 === Set up vertx instance
