@@ -72,7 +72,34 @@ Or you can define some vertx options first.
 {"outcome" => "success"}
 ----
 
-With above CLI, you configured a {vertx_options_with_link} with `eventLoopPoolSize=20` and `maxEventLoopExecuteTime` to `5 seconds`.
+With above CLI, you configured a {vertx_options_with_link} named `vo` with `eventLoopPoolSize=20` and `maxEventLoopExecuteTime` to `5 seconds`. Now you can read the resource information:
+
+[source,bash]
+----
+[standalone@localhost:9990 /] /subsystem=vertx/vertx-option=vo:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "address-resolver-option" => undefined,
+        "blocked-thread-check-interval" => undefined,
+        "blocked-thread-check-interval-unit" => undefined,
+        "classpath-resolving-enabled" => undefined,
+        "event-loop-pool-size" => 20,
+        "file-cache-enabled" => undefined,
+        "internal-blocking-pool-size" => undefined,
+        "max-eventloop-execute-time" => 5L,
+        "max-eventloop-execute-time-unit" => "SECONDS",
+        "max-worker-execute-time" => undefined,
+        "max-worker-execute-time-unit" => undefined,
+        "prefer-native-transport" => undefined,
+        "warning-exception-time" => undefined,
+        "warning-exception-time-unit" => undefined,
+        "worker-pool-size" => undefined
+    }
+}
+----
+
+
 
 For more information of the attributes in `/subsystem=vertx/vertx-option` management resource, please run:
 
